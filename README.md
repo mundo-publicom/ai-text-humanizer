@@ -262,7 +262,7 @@ Build and start both services:
 docker compose up --build
 ```
 
-The app is served at <http://localhost:5173> (nginx), and the API is also
+The app is served at <http://localhost:5173> (nginx), and the API is alsoJ
 published directly at <http://localhost:8000>. Compose reads your `.env` file
 at the repository root. If `LLM_API_KEY` is unset the stack still starts, but
 `/api/health` reports `"llm_configured": false` and rewrite requests answer
