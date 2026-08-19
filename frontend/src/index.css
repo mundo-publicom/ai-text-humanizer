@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* ---------------------------------------------------------------
+       Palette: one locked accent (teal), off-white ground, neutral
+       greys tinted cool to match. No second accent, no gradients.
+       Red appears only as the destructive state, never as decoration.
+       --------------------------------------------------------------- */
+    --background: oklch(0.988 0.002 210);
+    --foreground: oklch(0.205 0.012 240);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.205 0.012 240);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.205 0.012 240);
+    --primary: oklch(0.515 0.098 190);
+    --primary-foreground: oklch(0.995 0.003 190);
+    --secondary: oklch(0.968 0.004 220);
+    --secondary-foreground: oklch(0.268 0.014 240);
+    --muted: oklch(0.968 0.004 220);
+    --muted-foreground: oklch(0.505 0.014 240);
+    --accent: oklch(0.955 0.018 190);
+    --accent-foreground: oklch(0.352 0.062 190);
+    --destructive: oklch(0.559 0.196 26);
+    --success: oklch(0.500 0.112 158);
+    --warning: oklch(0.530 0.128 74);
+    --border: oklch(0.912 0.005 220);
+    --input: oklch(0.902 0.006 220);
+    --ring: oklch(0.515 0.098 190);
+    --chart-1: oklch(0.515 0.098 190);
+    --chart-2: oklch(0.646 0.072 190);
+    --chart-3: oklch(0.505 0.014 240);
+    --chart-4: oklch(0.408 0.012 240);
+    --chart-5: oklch(0.268 0.014 240);
+
+    /* One radius scale for the whole app. Containers step up from the
+       control radius so nested corners stay concentric. */
+    --radius: 0.625rem;
+
+    --sidebar: oklch(0.976 0.003 220);
+    --sidebar-foreground: oklch(0.205 0.012 240);
+    --sidebar-primary: oklch(0.515 0.098 190);
+    --sidebar-primary-foreground: oklch(0.995 0.003 190);
+    --sidebar-accent: oklch(0.955 0.018 190);
+    --sidebar-accent-foreground: oklch(0.352 0.062 190);
+    --sidebar-border: oklch(0.912 0.005 220);
+    --sidebar-ring: oklch(0.515 0.098 190);
+}
+
+.dark {
+    /* Off-black ground, never pure #000. The accent lifts in lightness so
+       it keeps the same prominence it has in light mode. */
+    --background: oklch(0.178 0.008 240);
+    --foreground: oklch(0.962 0.003 220);
+    --card: oklch(0.219 0.010 240);
+    --card-foreground: oklch(0.962 0.003 220);
+    --popover: oklch(0.219 0.010 240);
+    --popover-foreground: oklch(0.962 0.003 220);
+    --primary: oklch(0.742 0.106 185);
+    --primary-foreground: oklch(0.192 0.026 190);
+    --secondary: oklch(0.278 0.012 240);
+    --secondary-foreground: oklch(0.962 0.003 220);
+    --muted: oklch(0.278 0.012 240);
+    --muted-foreground: oklch(0.712 0.010 230);
+    --accent: oklch(0.312 0.028 190);
+    --accent-foreground: oklch(0.862 0.062 185);
+    --destructive: oklch(0.678 0.172 24);
+    --success: oklch(0.712 0.118 158);
+    --warning: oklch(0.782 0.118 76);
+    --border: oklch(1 0 0 / 11%);
+    --input: oklch(1 0 0 / 16%);
+    --ring: oklch(0.742 0.106 185);
+    --chart-1: oklch(0.742 0.106 185);
+    --chart-2: oklch(0.628 0.086 190);
+    --chart-3: oklch(0.712 0.010 230);
+    --chart-4: oklch(0.552 0.010 235);
+    --chart-5: oklch(0.398 0.012 240);
+
+    --sidebar: oklch(0.219 0.010 240);
+    --sidebar-foreground: oklch(0.962 0.003 220);
+    --sidebar-primary: oklch(0.742 0.106 185);
+    --sidebar-primary-foreground: oklch(0.192 0.026 190);
+    --sidebar-accent: oklch(0.312 0.028 190);
+    --sidebar-accent-foreground: oklch(0.862 0.062 185);
+    --sidebar-border: oklch(1 0 0 / 11%);
+    --sidebar-ring: oklch(0.742 0.106 185);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    /* Tabular figures everywhere: the word and character counters change as
+       the user types, and proportional digits make them jitter. */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    }
+  /* Headings and short body copy should not strand a single word on the
+     last line. `balance` is capped by the browser at ~6 lines, so prose
+     uses `pretty` instead. */
+  h1, h2, h3 {
+    text-wrap: balance;
+    }
+  p {
+    text-wrap: pretty;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    }
+  /* Backstop for anything not already gated by useReducedMotion. */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    }
+}
+/* ---------------------------------------------------------------------------
+   Motion system
+
+   One easing curve and three durations for the whole app.
+
+   These are transitions with `@starting-style`, not keyframe animations. That
+   matters: an entrance keyframe with `fill-mode: both` holds its `from` state
+   until the frame loop advances it, so a backgrounded tab, a throttled frame
+   loop, or a delayed stagger can leave the user staring at `opacity: 0`. With a
+   transition, the declared state IS the final visible state and `@starting-style`
+   only supplies the value to animate from. If the transition never runs, the
+   content is simply there.
+
+   Browsers without `@starting-style` (pre-Chrome 117 / Safari 17.5 / Firefox 129)
+   render the final state with no entrance, which is the correct degradation.
+   --------------------------------------------------------------------------- */
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 450ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Justification: state transition. The result panel shows four different
+     states in the same space; the fade makes the substitution legible. */
+  .anim-enter {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--duration-base) var(--ease-out-expo),
+      transform var(--duration-base) var(--ease-out-expo);
+    }
+  @starting-style {
+    .anim-enter {
+      opacity: 0;
+      transform: translateY(8px);
+      }
+    }
+
+  /* Justification: hierarchy. An alert arriving above existing content needs to
+     announce itself without the content below jumping. */
+  .anim-enter-down {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--duration-base) var(--ease-out-expo),
+      transform var(--duration-base) var(--ease-out-expo);
+    }
+  @starting-style {
+    .anim-enter-down {
+      opacity: 0;
+      transform: translateY(-6px);
+      }
+    }
+
+  /* Justification: feedback. Confirms a copy action that is otherwise invisible. */
+  .anim-enter-scale {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity var(--duration-fast) var(--ease-out-expo),
+      transform var(--duration-fast) var(--ease-out-expo);
+    }
+  @starting-style {
+    .anim-enter-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      }
+    }
+
+  /* Justification: hierarchy. Staggering left to right walks the eye through
+     original, humanized, difference in the order the comparison reads. */
+  .anim-stagger > * {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--duration-base) var(--ease-out-expo),
+      transform var(--duration-base) var(--ease-out-expo);
+    transition-delay: calc(var(--stagger-index, 0) * 60ms);
+    }
+  @starting-style {
+    .anim-stagger > * {
+      opacity: 0;
+      transform: translateY(8px);
+      }
+    }
+}
